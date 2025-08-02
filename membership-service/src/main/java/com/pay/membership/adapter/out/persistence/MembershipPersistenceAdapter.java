@@ -1,0 +1,38 @@
+package com.pay.membership.adapter.out.persistence;
+
+import com.pay.common.PersistenceAdapter;
+import com.pay.membership.application.port.out.FindMembershipPort;
+import com.pay.membership.application.port.out.RegisterMembershipPort;
+import com.pay.membership.domain.Membership;
+
+import lombok.RequiredArgsConstructor;
+
+@PersistenceAdapter
+@RequiredArgsConstructor
+public class MembershipPersistenceAdapter implements RegisterMembershipPort, FindMembershipPort {
+
+	private final SpringDataMembershipRepository membershipRepository;
+
+	@Override
+	public MembershipJpaEntity createMembership(Membership.MembershipName membershipName, Membership.MembershipEmail membershipEmail,
+		Membership.MembershipAddress membershipAddress, Membership.MembershipIsValid membershipIsValid,
+		Membership.MembershipIsCorp membershipIsCorp) {
+
+		return membershipRepository.save(
+			new MembershipJpaEntity(
+				membershipName.getNameValue(),
+				membershipEmail.getEmailValue(),
+				membershipAddress.getAddressValue(),
+				membershipIsValid.isValidValue(),
+				membershipIsCorp.isCorpValue()
+			)
+		);
+	}
+
+	@Override
+	public MembershipJpaEntity findMembership(Membership.MembershipId membershipId) {
+
+		return membershipRepository.getReferenceById(Long.parseLong(membershipId.getMembershipId()));
+
+	}
+}
