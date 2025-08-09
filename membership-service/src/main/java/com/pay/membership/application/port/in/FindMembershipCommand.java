@@ -1,5 +1,6 @@
 package com.pay.membership.application.port.in;
 
+
 import com.pay.common.SelfValidating;
 
 import lombok.Builder;
